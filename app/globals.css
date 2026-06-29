@@ -1,26 +1,210 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap");
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Jost", system-ui, sans-serif;
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-mono: "Geist Mono", "IBM Plex Mono", monospace;
+
+  --color-background: var(--cream);
+  --color-foreground: var(--bark);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--bark);
+  --color-primary: var(--terracotta);
+  --color-primary-foreground: #fff;
+  --color-secondary: var(--blush);
+  --color-secondary-foreground: var(--bark);
+  --color-muted: var(--surface-2);
+  --color-muted-foreground: var(--stone);
+  --color-accent: var(--champagne);
+  --color-accent-foreground: var(--bark);
+  --color-border: rgba(44, 34, 24, 0.08);
+  --color-input: var(--surface-2);
+  --color-ring: var(--terracotta);
+  --color-destructive: #c0392b;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --cream: #faf8f4;
+  --surface: #f5f0ea;
+  --surface-2: #ede7de;
+  --bark: #2c2218;
+  --stone: #8a7968;
+  --terracotta: #b07050;
+  --ember: #8c5535;
+  --blush: #e8c4b0;
+  --champagne: #d4b896;
+  --rose: #d4a090;
+  --gold: #c9a86c;
+  --sage: #9aaa88;
+  --foreground: #2c2218;
+  --muted: #8a7968;
+  --border: rgba(44, 34, 24, 0.08);
+
+  --gradient-warm: linear-gradient(
+    180deg,
+    #faf8f4 0%,
+    #f5ede4 40%,
+    #ede0d0 100%
+  );
+  --gradient-blush: linear-gradient(
+    135deg,
+    #faf4ef 0%,
+    #f5e8e0 50%,
+    #ede0d4 100%
+  );
+  --shadow-soft: 0 4px 32px rgba(44, 34, 24, 0.08);
+  --shadow-card: 0 2px 16px rgba(44, 34, 24, 0.06);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    outline-color: var(--terracotta);
   }
+
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--cream);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+    color: var(--bark);
+  }
+
+  ::selection {
+    background: rgba(176, 112, 80, 0.18);
+    color: var(--bark);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--terracotta);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--surface-2); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--champagne); }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ─── Warm petal texture overlay ─── */
+.bg-petal {
+  background:
+    radial-gradient(ellipse 70% 50% at 80% 20%, rgba(212, 160, 144, 0.15), transparent 60%),
+    radial-gradient(ellipse 60% 60% at 20% 80%, rgba(212, 184, 150, 0.12), transparent 60%),
+    var(--cream);
+}
+
+/* ─── Subtle linen texture ─── */
+.bg-linen {
+  background-image:
+    linear-gradient(rgba(44,34,24,0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(44,34,24,0.018) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ─── Warm divider ─── */
+.horizon {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(176,112,80,0.3) 30%, rgba(201,168,108,0.5) 50%, rgba(176,112,80,0.3) 70%, transparent);
+}
+
+/* ─── Shadows ─── */
+.shadow-soft { box-shadow: var(--shadow-soft); }
+.shadow-card { box-shadow: var(--shadow-card); }
+
+/* ─── Card pattern ─── */
+.card-warm {
+  background: #fff;
+  border: 1px solid rgba(44, 34, 24, 0.07);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-card);
+  transition: border-color 300ms ease, box-shadow 300ms ease, transform 300ms ease;
+}
+.card-warm:hover {
+  border-color: rgba(176, 112, 80, 0.3);
+  box-shadow: 0 8px 40px rgba(44, 34, 24, 0.12);
+  transform: translateY(-2px);
+}
+
+/* ─── Typography scale ─── */
+.text-hero {
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  font-family: var(--font-heading);
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
+}
+.text-display {
+  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+  font-family: var(--font-heading);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+}
+.text-section {
+  font-size: 1.75rem;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.stat-number {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-family: var(--font-heading);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  color: var(--terracotta);
+}
+.label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+
+/* ─── Animations ─── */
+@keyframes drift { from{transform:translateY(0)} to{transform:translateY(-12px)} }
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+@keyframes float-up { from{transform:translateY(8px);opacity:0} to{transform:translateY(0);opacity:1} }
+@keyframes petal-fall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.3; }
+  100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+.animate-marquee { animation: marquee 35s linear infinite; }
+.animate-marquee:hover { animation-play-state: paused; }
+.animate-float-up { animation: float-up 0.4s ease-out forwards; }
+.animate-drift { animation: drift 4s ease-in-out infinite alternate; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
